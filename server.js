@@ -41,6 +41,11 @@ app.post('/api/login', (req, res) => {
     res.status(401).json({ success: false, message: "Acesso negado" });
 });
 
+// GET - Pegar todos os projetos
+app.get('/api/projetos', (req, res) => {
+    res.json(projetos);
+});
+
 // Projetos CRUD
 app.post('/api/projetos', (req, res) => {
     projetos.push(req.body);
@@ -62,7 +67,13 @@ app.delete('/api/projetos', (req, res) => {
     projetos = projetos.filter(p => p.titulo !== titulo);
     res.json({ success: true });
 });
+
 // --- API ENDPOINTS PARA CERTIFICAÇÕES ---
+
+// GET - Pegar todas as certificações
+app.get('/api/certificacoes', (req, res) => {
+    res.json(certificacoes);
+});
 
 // Adicionar Certificação
 app.post('/api/certificacoes', (req, res) => {
